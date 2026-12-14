@@ -20,18 +20,31 @@ var init = function (window) {
         ///////////////////
         
         // TODO 1 : Declare and initialize our variables
+        var circles = []
 
 
 
         // TODO 2 : Create a function that draws a circle 
-        
+        function drawCircle() { 
+        var circle = draw.randomCircleInArea(canvas, true, true, "#999", 2);
+        physikz.addRandomVelocity(circle, canvas, 5, 5);
+        view.addChild(circle);
+        circles.push(circle);
+
+        }
+
 
 
         // TODO 3 : Call the drawCircle() function
+        
 
 
 
         // TODO 7 : Use a loop to create multiple circles
+        for (var i = 0; i < 50; i++) {
+        drawCircle();
+}
+
 
 
 
@@ -46,14 +59,29 @@ var init = function (window) {
         and check to see if it has drifted off the screen.         
         */
         function update() {
-            // TODO 4 : Update the position of each circle using physikz.updatePosition()
+            // TODO 4 : Update the position of each circle using physikz.updatePosition()   
+        /* physikz.updatePosition(circles[0]);
+            physikz.updatePosition(circles[1]);
+            physikz.updatePosition(circles[2]);
+            physikz.updatePosition(circles[3]);
+            physikz.updatePosition(circles[4]);
+
+
+           
 
             
             // TODO 5 : Call game.checkCirclePosition() on your circles
-           
-
+            game.checkCirclePosition(0)
+             game.checkCirclePosition(1)
+            game.checkCirclePosition(2)
+            game.checkCirclePosition(3)
+            game.checkCirclePosition(4)
+            */
             // TODO 8 / TODO 9 : Iterate over the array
-           
+           for (var i = 0; i < circles.length; i++) {
+           game.checkCirclePosition(circles[i])
+           physikz.updatePosition(circles[i]);
+}
             
         }
     
@@ -65,16 +93,29 @@ var init = function (window) {
         game.checkCirclePosition = function(circle) {
 
             // if the circle has gone past the RIGHT side of the screen then place it on the LEFT
+           
+            
+            // TODO 6 : YOUR CODE STARTS HERE //////////////////////
+            
             if ( circle.x > canvas.width ) {
                 circle.x = 0;
             }
             
-            // TODO 6 : YOUR CODE STARTS HERE //////////////////////
-            
+            if ( circle.x < 0) {
+                circle.x = canvas.width;
+            }
+             if ( circle.y < 0) {
+                circle.y = canvas.height;
+            }
+             if ( circle.y > canvas.height) {
+                circle.y = 0;
+            }
+            var rightEdge = circle.x + circle.radius;
 
 
-            // YOUR TODO 6 CODE ENDS HERE //////////////////////////
         }
+            // YOUR TODO 6 CODE ENDS HERE //////////////////////////
+        
         
         /////////////////////////////////////////////////////////////
         // --- NO CODE BELOW HERE  --- DO NOT REMOVE THIS CODE --- //
